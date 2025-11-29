@@ -1,0 +1,326 @@
+/* Omakase Tabelog Rating Extension Styles */
+
+.tabelog-rating-container {
+  margin: 16px 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+.tabelog-rating-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #fff5f0 0%, #ffffff 100%);
+  border: 1px solid #ff6b35;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.15);
+  transition: all 0.2s ease;
+}
+
+.tabelog-rating-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tabelog-rating-link:hover {
+  background: linear-gradient(135deg, #ffebe0 0%, #fff5f0 100%);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Tabelog Logo */
+.tabelog-logo {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  background: #ff6b35;
+  border-radius: 4px;
+}
+
+.tabelog-logo-text {
+  color: white;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: lowercase;
+}
+
+/* Rating Display */
+.tabelog-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.tabelog-rating-value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tabelog-stars {
+  font-size: 12px;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tabelog-stars .half-star {
+  display: inline-block;
+  width: 0.5em;
+  overflow: hidden;
+  margin-right: -0.1em;
+}
+
+.tabelog-review-count {
+  font-size: 11px;
+  color: #666;
+  margin-top: 2px;
+}
+
+/* Rating Colors */
+.rating-exceptional .tabelog-rating-value {
+  color: #ff4500;
+}
+
+.rating-exceptional .tabelog-stars {
+  color: #ff4500;
+}
+
+.rating-excellent .tabelog-rating-value {
+  color: #ff6b35;
+}
+
+.rating-excellent .tabelog-stars {
+  color: #ff6b35;
+}
+
+.rating-good .tabelog-rating-value {
+  color: #ffa500;
+}
+
+.rating-good .tabelog-stars {
+  color: #ffa500;
+}
+
+.rating-average .tabelog-rating-value {
+  color: #888;
+}
+
+.rating-average .tabelog-stars {
+  color: #888;
+}
+
+/* Restaurant Info */
+.tabelog-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 200px;
+}
+
+.tabelog-restaurant-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabelog-link-icon {
+  font-size: 16px;
+  color: #ff6b35;
+  margin-left: 4px;
+}
+
+/* Loading State */
+.tabelog-loading {
+  background: #f5f5f5;
+  border-color: #ddd;
+}
+
+.tabelog-loading .tabelog-logo {
+  background: #999;
+}
+
+.tabelog-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-top-color: #ff6b35;
+  border-radius: 50%;
+  animation: tabelog-spin 0.8s linear infinite;
+}
+
+.tabelog-loading-text {
+  font-size: 13px;
+  color: #666;
+}
+
+@keyframes tabelog-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Not Found State */
+.tabelog-not-found {
+  background: #f9f9f9;
+  border-color: #ccc;
+}
+
+.tabelog-not-found .tabelog-logo {
+  background: #999;
+}
+
+.tabelog-not-found-text {
+  font-size: 13px;
+  color: #666;
+}
+
+.tabelog-search-link {
+  font-size: 12px;
+  color: #ff6b35;
+  text-decoration: none;
+  padding: 4px 8px;
+  border: 1px solid #ff6b35;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.tabelog-search-link:hover {
+  background: #ff6b35;
+  color: white;
+}
+
+/* Error State */
+.tabelog-error {
+  background: #fff5f5;
+  border-color: #ffcdd2;
+}
+
+.tabelog-error .tabelog-logo {
+  background: #e57373;
+}
+
+.tabelog-error-text {
+  font-size: 13px;
+  color: #c62828;
+}
+
+.tabelog-retry-btn {
+  font-size: 12px;
+  padding: 4px 12px;
+  background: #ff6b35;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.tabelog-retry-btn:hover {
+  background: #e55a2b;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .tabelog-rating-content {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  
+  .tabelog-info {
+    max-width: none;
+    flex: 1 1 100%;
+    order: 3;
+  }
+  
+  .tabelog-rating-value {
+    font-size: 20px;
+  }
+}
+
+/* Award Badges */
+.tabelog-award {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 6px;
+  min-width: 60px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.tabelog-award-gold {
+  background: linear-gradient(135deg, #b8860b 0%, #daa520 50%, #b8860b 100%);
+  border: 2px solid #8b6914;
+  box-shadow: 0 2px 8px rgba(184, 134, 11, 0.4);
+}
+
+.tabelog-award-gold .tabelog-award-year,
+.tabelog-award-gold .tabelog-award-type,
+.tabelog-award-gold .tabelog-award-label {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.tabelog-award-silver {
+  background: linear-gradient(135deg, #a8a8a8 0%, #c0c0c0 50%, #a8a8a8 100%);
+  border: 2px solid #888;
+  box-shadow: 0 2px 8px rgba(128, 128, 128, 0.4);
+}
+
+.tabelog-award-silver .tabelog-award-year,
+.tabelog-award-silver .tabelog-award-type {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.tabelog-award-bronze {
+  background: linear-gradient(135deg, #8b4513 0%, #cd7f32 50%, #8b4513 100%);
+  border: 2px solid #6b3410;
+  box-shadow: 0 2px 8px rgba(139, 69, 19, 0.4);
+}
+
+.tabelog-award-bronze .tabelog-award-year,
+.tabelog-award-bronze .tabelog-award-type {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.tabelog-award-top100 {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  border: 2px solid #1a252f;
+  box-shadow: 0 2px 8px rgba(44, 62, 80, 0.4);
+}
+
+.tabelog-award-top100 .tabelog-award-year,
+.tabelog-award-top100 .tabelog-award-label {
+  color: #fff;
+}
+
+.tabelog-award-year {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.tabelog-award-type {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.tabelog-award-label {
+  font-size: 8px;
+  font-weight: 500;
+  opacity: 0.9;
+  white-space: nowrap;
+}
